@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Atharva ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#ffd6de,#8f0e23);
+  height:100svh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+
+/* Falling items */
+.fall{
+  position:fixed;
+  top:-10px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:1;
+}
+@keyframes fall{
+  to{transform:translateY(115svh) rotate(360deg);opacity:0}
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,.22);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:48px 32px;
+  width:92%;
+  max-width:520px;
+  text-align:center;
+  z-index:5;
+  animation:fade .9s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hidden{display:none}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  margin-bottom:14px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.75;
+  margin-bottom:26px;
+}
+
+button{
+  padding:14px 34px;
+  border-radius:40px;
+  border:none;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05)}
+
+.yes{background:#2ecc71;margin-right:10px}
+.no{background:#ff7675;position:relative}
+
+/* Pikachu */
+.pikachu{
+  width:110px;
+  margin:0 auto 18px;
+}
+.pikachu img{width:100%}
+
+.signature{
+  margin-top:12px;
+  font-style:italic;
+  opacity:.95;
+}
+
+.soft-line{
+  font-style:italic;
+  opacity:.9;
+  margin-top:8px;
+}
+
+.fruits{
+  font-size:30px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft romantic instrumental -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/09/audio_6b2bfa9f8f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let showChocolate = false;
+
+/* Falling controller — hearts ALWAYS, petals ALWAYS */
+function fallItem(){
+  const el = document.createElement("div");
+  el.className = "fall";
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (16 + Math.random()*10) + "px";
+  el.style.animationDuration = (5 + Math.random()*4) + "s";
+
+  const rand = Math.random();
+
+  if(showChocolate && rand < 0.25){
+    el.innerHTML = "🍫";
+  } else if(rand < 0.6){
+    el.innerHTML = "💖";
+  } else {
+    el.innerHTML = "🌸";
+  }
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),9000);
+}
+setInterval(fallItem,300);
+</script>
+
+<!-- STEP 1 -->
+<div class="card" id="s1">
+  <div class="pikachu">
+    <img src="https://media.tenor.com/2roX3uxz_68AAAAi/pikachu-pokemon.gif">
+  </div>
+  <h1>Cutuu Atharva</h1>
+  <p>
+    I made something just for you.<br>
+    Nothing loud — just honest.<br><br>
+    So here… take this 🌹
+  </p>
+  <button onclick="next(1)">Take it</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="s2">
+  <div class="pikachu">
+    <img src="https://media.tenor.com/FdT7hE3MdNQAAAAi/pikachu-waving.gif">
+  </div>
+  <p>
+    Pikachu says…<br>
+    <em>even the smallest spark can warm a whole heart.</em> ⚡<br><br>
+    And i agree 
+   if I had to choose someone<br>
+    to stay beside — it would be you always and forever my chotu penguin.
+  </p>
+  <button onclick="next(2)">Stay</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="card hidden" id="s3">
+  <div class="pikachu">
+    <img src="https://media.tenor.com/fSsxftCb8w0AAAAi/pikachu-eating.gif">
+  </div>
+  <p>
+    Some things make life sweeter 🍫<br><br>
+    Chocolate does.<br>
+    You… do it effortlessly.
+  </p>
+  <button onclick="choco()">I’m here</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="card hidden" id="s4">
+  <div class="pikachu">
+    <img src="https://media.tenor.com/bu-4lXjVvWIAAAAi/pikachu-love.gif">
+  </div>
+  <h1>Atharva</h1>
+  <p>
+    If Kiwi ever found Attaberry,<br>
+    they’d probably fit —<br>
+    naturally, quietly, perfectly.<br><br>
+    So tell me…<br>
+    should Kiwi choose Attaberry?
+    will you be my valentine?
+  </p>
+  <p class="signature">— Nivedita 💕</p>
+  <button class="yes" onclick="yes()">YES</button>
+  <button class="no" onmouseover="move(this)">NO</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="card hidden" id="s5">
+  <div class="pikachu">
+    <img src="https://media.tenor.com/6Z6Z6Z6Z6Z6AAAAi/pikachu-celebrate.gif">
+  </div>
+  <div class="fruits">🥝 &nbsp; 🍓</div>
+  <h1>You made me smile.</h1>
+  <p>
+    This was never just a question.<br>
+    It was a feeling.<br><br>
+    And I’m really glad it’s you.
+  </p>
+  <div class="soft-line">Guess Kiwi already knew.</div>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("s"+n).classList.add("hidden");
+  document.getElementById("s"+(n+1)).classList.remove("hidden");
+}
+
+function choco(){
+  showChocolate = true;
+  setTimeout(()=>{ showChocolate = false; }, 3000);
+  next(3);
+}
+
+function yes(){
+  document.getElementById("s4").classList.add("hidden");
+  document.getElementById("s5").classList.remove("hidden");
+}
+
+function move(b){
+  b.style.transform =
+    "translate("+(Math.random()*160-80)+"px,"+(Math.random()*160-80)+"px)";
+}
+</script>
+
+</body>
+</html>
